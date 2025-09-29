@@ -1,4 +1,4 @@
-## **Welcome to the Training-Module-Project wiki!**
+## **Welcome and overview**
 
 This training module will explore how to integrate a REST API into a .NET MVC application, focusing on this [weather API](https://www.weatherapi.com/docs/). This service provides rich weather data, including current conditions, forecasts and visual weather icons; all accessible through lightweight JSON responses.
 
@@ -6,7 +6,7 @@ In this module, students will learn the step-by-step process of making HTTP requ
 
 ***
 
-## Learning Outcomes
+## Learning outcomes
 1. Create a new ASP.NET MVC project and understand the basic folder structure.
 2. Use HTTPClient to make asynchronous requests to a REST API.
 3. Deserialize JSON responses into typed C# model classes.
@@ -16,7 +16,7 @@ In this module, students will learn the step-by-step process of making HTTP requ
 
 ***
 
-## Module Requirements
+## Module requirements
 * Access to a device with Visual Studio Community 2022 installed
 * 
 * 
