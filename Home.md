@@ -18,8 +18,8 @@ In this module, students will learn the step-by-step process of making HTTP requ
 
 ## Module requirements
 * Access to a device with Visual Studio Community 2022 installed
-* 
-* 
+* A weatherapi.com key
+* Knowledge of MVC
 
 ## Contents
 > **[What's a REST API?](#whats-a-rest-api)**
@@ -41,33 +41,173 @@ In this module, students will learn the step-by-step process of making HTTP requ
 ***
 
 ## What's a REST API?
+* REST (Representational State Transfer) is an architectural style for web services.
+* APIs expose data over HTTP using endpoints.
+* Data is usually sent and received in JSON format.
 
 ***
 
 ## WeatherAPI overview
+* Provides real-time and forecast weather data.
+* Supports search by city name or coordinates.
+* Requires an API key for authentication.
+* Example: https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=TraverseCity
 
 ***
 
 ## Creating the MVC Project
+* Open Visual Studio → Create new project → ASP.NET Core Web App (Model-View-Controller).
+* Name it WeatherMVC.
+* Review the folder structure:
+
+  Controllers – request handling
+
+  Models – C# classes for data
+
+  Views – Razor pages for UI
 
 ***
 
 ## Making API calls
+* Use HttpClient inside your controller.
+* Example:
+
+using System.Net.Http;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+
+public class WeatherController : Controller
+{
+    private readonly HttpClient _httpClient = new HttpClient();
+
+    public async Task<IActionResult> GetWeather(string city)
+    {
+        string url = $"https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q={city}";
+        var response = await _httpClient.GetStringAsync(url);
+        var data = JsonConvert.DeserializeObject<WeatherResponse>(response);
+        return View(data);
+    }
+}
 
 ***
 
 ## Working with the JSON data
+* Create model classes to match the API structure:
+
+namespace WeatherMVC.Models
+{
+    // Root response object
+    public class WeatherResponse
+    {
+        public Location Location { get; set; }
+        public Current Current { get; set; }
+    }
+
+    public class Location
+    {
+        public string Name { get; set; }
+        public string Region { get; set; }
+        public string Country { get; set; }
+    }
+
+    public class Current
+    {
+        public double Temp_c { get; set; }
+        public double Temp_f { get; set; }
+        public Condition Condition { get; set; }
+        public double Humidity { get; set; }
+        public double Feelslike_f { get; set; }
+    }
+
+    public class Condition
+    {
+        public string Text { get; set; }
+        public string Icon { get; set; }
+    }
+}
 
 ***
 
 ## Passing data to the view
+* Use a ViewModel to format data before sending to the Razor view.
+
+namespace WeatherMVC.Models
+{
+    public class WeatherViewModel
+    {
+        public string CityName { get; set; }
+        public string Region { get; set; }
+        public string Country { get; set; }
+        public double Temperature { get; set; }
+        public string Condition { get; set; }
+        public string IconUrl { get; set; }
+        public double Humidity { get; set; }
+        public double FeelsLike { get; set; }
+        public string ErrorMessage { get; set; }
+    }
+}
 
 ***
 
 ## Constructing the UI
+* Add a Razor view with a form for user input
+<div class="weather-container">
+    <h1>Weather Search</h1>
+
+    <!-- Search Form -->
+    <div class="search-box">
+        <form asp-controller="Home" asp-action="Index" method="post">
+            <div class="input-group">
+                <input type="text"
+                       name="city"
+                       placeholder="Enter city name..."
+                       class="city-input"
+                       value="@Model.CityName" />
+                <button type="submit" class="search-btn">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Error Message -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="error-message">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <!-- Weather Results -->
+    @if (!string.IsNullOrEmpty(Model.CityName) && string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="weather-result">
+            <h2>@Model.CityName, @Model.Region</h2>
+            <p class="country">@Model.Country</p>
+
+            <div class="weather-info">
+                <img src="@Model.IconUrl" alt="@Model.Condition" class="weather-icon" />
+                <div class="temperature">@Model.Temperature°F</div>
+            </div>
+
+            <p class="condition">@Model.Condition</p>
+
+            <div class="additional-info">
+                <div class="info-item">
+                    <span class="label">Feels Like:</span>
+                    <span class="value">@Model.FeelsLike°F</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Humidity:</span>
+                    <span class="value">@Model.Humidity%</span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
 
 ***
 
 ## Final demonstration
-
+*Run the application.
+*Enter a city name.
+*See the current weather conditions displayed.
 ***
