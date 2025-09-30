@@ -208,7 +208,8 @@ namespace WeatherMVC.Models
 ***
 
 ## Final demonstration
-*Run the application.
-*Enter a city name.
-*See the current weather conditions displayed.
+* Run the application.
+* Enter a city name.
+* See the current weather conditions displayed.
+
 ***
