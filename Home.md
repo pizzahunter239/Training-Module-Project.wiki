@@ -152,8 +152,8 @@ namespace WeatherMVC.Models
 ## Constructing the UI
 * Add a Razor view with a form for user input
 
-<div class="weather-container">
-    <h1>Weather Search</h1>
+`<div class="weather-container">`
+    `<h1>Weather Search</h1>`
 
     <!-- Search Form -->
     <div class="search-box">
