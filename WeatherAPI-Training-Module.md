@@ -45,7 +45,10 @@ In this module, students will learn the step-by-step process of making HTTP requ
 ***
 
 ## What's a REST API?
- REST (Representational State Transfer) is an architectural style for web services. REST APIs expose data over HTTP using endpoints, where data is usually sent and received in JSON format.
+* REST (Representational State Transfer) is an architectural style for web services. 
+* An API (Application Programming Interface) exposes data over HTTP using endpoints, where data is usually sent and received in JSON format.
+* A REST API, also called a RESTful API, follows the CRUD (Create, Read, Update, and Delete) framework with data handling.
+* REST allows us to interact with data through the following operations: POST to create, GET to read, PATCH to update, and DELETE to delete.
 
 ***
 
