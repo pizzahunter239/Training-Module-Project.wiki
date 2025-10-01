@@ -63,7 +63,7 @@ An API key is required for authentication, and you will be needing one for this 
 * Click "Sign Up", and follow the directions to get a new account under the free plan set up. ![Sign Up Example](https://github.com/user-attachments/assets/b6fe32a5-c85f-450f-8ccc-fc36f1b73430)
 * Once you have successfully created an account, your account page should look something like this: ![Account page](https://github.com/user-attachments/assets/f8a6d67c-1e87-42d8-8ec2-0f4e203978bc)
 **(NOTE: The API key shown is for demonstration purposes only, and won't be valid for calls in this application)**
-* The API key generated for you on this page will be used going forward in this module for API calls. Save it to a document for later, or refer to your account webpage as needed. Example of key use: https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=TraverseCity
+* The API key generated for you on this page will be used going forward in this module for API calls. Save it to a document for later, or refer to your account webpage as needed.
 
 
 ***
