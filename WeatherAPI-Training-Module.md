@@ -105,6 +105,7 @@ Now that you have your API key, create a new MVC project in Visual Studio 2022:
 * Use HttpClient inside your controller.
 * Example:
 
+```
 using System.Net.Http;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
@@ -122,11 +123,13 @@ public class WeatherController : Controller
     }
 }
 
+```
 ***
 
 ## Working with the JSON data
 * Create model classes to match the API structure:
 
+```
 namespace WeatherMVC.Models
 {
     // Root response object
@@ -158,33 +161,56 @@ namespace WeatherMVC.Models
         public string Icon { get; set; }
     }
 }
+```
 
 ***
 
 ## Passing data to the view
-* Use a ViewModel to format data before sending to the Razor view.
+Next, you will create and use a ViewModel to format data before sending to the Razor view.
+* Go to WeatherMVC -> Models
+* Right click on the Models folder, hover over the "Add" option, and select "Class"
+* Name the new class object "WeatherResponse.cs"
+* Add the following code to the new file: 
 
-`namespace WeatherMVC.Models`
-`{`
-    `public class WeatherViewModel`
-    `{`
-        `public string CityName { get; set; }`
-        `public string Region { get; set; }`
-        `public string Country { get; set; }`
-        `public double Temperature { get; set; }`
-        `public string Condition { get; set; }`
-        `public string IconUrl { get; set; }`
-        `public double Humidity { get; set; }`
-        `public double FeelsLike { get; set; }`
-        `public string ErrorMessage { get; set; }`
-    `}`
-`}`
+```
+namespace WeatherMVC.Models
+{
+    // Root response object
+    public class WeatherResponse
+    {
+        public Location Location { get; set; }
+        public Current Current { get; set; }
+    }
+
+    public class Location
+    {
+        public string Name { get; set; }
+        public string Region { get; set; }
+        public string Country { get; set; }
+    }
+
+    public class Current
+    {
+        public double Temp_c { get; set; }
+        public double Temp_f { get; set; }
+        public Condition Condition { get; set; }
+        public double Humidity { get; set; }
+        public double Feelslike_f { get; set; }
+    }
+
+    public class Condition
+    {
+        public string Text { get; set; }
+        public string Icon { get; set; }
+    }
+}
+```
 
 ***
 
 ## Constructing the UI
 Now you will add a Razor view with user input.
-* Go to Views -> Home -> Index.cshtml
+* Go to WeatherMVC -> Views -> Home -> Index.cshtml
 * Add the following code to the page.
 
 ```
