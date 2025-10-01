@@ -45,18 +45,15 @@ In this module, students will learn the step-by-step process of making HTTP requ
 ***
 
 ## What's a REST API?
-* REST (Representational State Transfer) is an architectural style for web services.
-* APIs expose data over HTTP using endpoints.
-* Data is usually sent and received in JSON format.
+ REST (Representational State Transfer) is an architectural style for web services. REST APIs expose data over HTTP using endpoints, where data is usually sent and received in JSON format.
 
 ***
 
 ## WeatherAPI overview
 
-WeatherAPI.com allows developers to integrate weather data into their apps with calls to their API. This API provides real-time and forecast weather data, and supports searching by city name or coordinates. 
+WeatherAPI.com allows developers to integrate weather data into their apps with calls to their API. This API provides real-time and forecast weather data, and supports searching by city name or coordinates. JSON data received from WeatherAPI.com calls include corresponding weather icons, forecasts and details on current weather data. For this module, you will be focusing on utilizing the the API's features to search by city and display current weather data for a given area in your application.
 
-An API key is required for authentication. 
-Example: https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=TraverseCity
+An API key is required for authentication, directions for obtaining one can be found below
 
 ***
 
@@ -66,7 +63,8 @@ Example: https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=TraverseC
 * Click "Sign Up", and follow the directions to get a new account under the free plan set up. ![Sign Up Example](https://github.com/user-attachments/assets/b6fe32a5-c85f-450f-8ccc-fc36f1b73430)
 * Once you have successfully created an account, your account page should look something like this: ![Account page](https://github.com/user-attachments/assets/f8a6d67c-1e87-42d8-8ec2-0f4e203978bc)
 **(NOTE: The API key shown is for demonstration purposes only, and won't be valid for calls in this application)**
-* The API key generated for you on this page will be used going forward in this module for API calls. Save it to a document for later, or refer to your account webpage as needed.
+* The API key generated for you on this page will be used going forward in this module for API calls. Save it to a document for later, or refer to your account webpage as needed. Example of key use: https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=TraverseCity
+
 
 ***
 
