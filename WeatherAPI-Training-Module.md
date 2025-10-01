@@ -53,7 +53,7 @@ In this module, students will learn the step-by-step process of making HTTP requ
 
 WeatherAPI.com allows developers to integrate weather data into their apps with calls to their API. This API provides real-time and forecast weather data, and supports searching by city name or coordinates. JSON data received from WeatherAPI.com calls include corresponding weather icons, forecasts and details on current weather data. For this module, you will be focusing on utilizing the the API's features to search by city and display current weather data for a given area in your application.
 
-An API key is required for authentication, directions for obtaining one can be found below.
+An API key is required for authentication, and you will be needing one for this module. Directions for obtaining a key can be found below.
 
 ***
 
