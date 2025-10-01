@@ -1,4 +1,4 @@
-## **Welcome and overview**
+## **Overview**
 
 This training module will explore how to integrate a REST API into a .NET MVC application, focusing on this [weather API](https://www.weatherapi.com/docs/). This service provides rich weather data, including current conditions, forecasts and visual weather icons; all accessible through lightweight JSON responses.
 
@@ -48,6 +48,7 @@ In this module, students will learn the step-by-step process of making HTTP requ
 ***
 
 ## WeatherAPI overview
+WeatherAPI.com allows developers
 * Provides real-time and forecast weather data.
 * Supports search by city name or coordinates.
 * Requires an API key for authentication.
@@ -208,8 +209,8 @@ namespace WeatherMVC.Models
 ***
 
 ## Final demonstration
-* Run the application.
-* Enter a city name.
+* Run the application. The interface should look something like this: ![alt](https://github.com/user-attachments/assets/f6a677da-bbaf-4da7-9e83-dca6d7aea672)
+* Enter a city name of your choosing.
 * See the current weather conditions displayed.
 
 ***
