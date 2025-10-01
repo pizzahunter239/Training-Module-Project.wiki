@@ -38,6 +38,8 @@ In this module, students will learn the step-by-step process of making HTTP requ
 
 > **[Final demonstration](#final-demonstration)**
 
+> **[Assessment](#assessment)**
+
 ***
 
 ## What's a REST API?
@@ -209,8 +211,24 @@ namespace WeatherMVC.Models
 ***
 
 ## Final demonstration
-* Run the application. The interface should look something like this: ![alt](https://github.com/user-attachments/assets/f6a677da-bbaf-4da7-9e83-dca6d7aea672)
-* Enter a city name of your choosing.
-* See the current weather conditions displayed.
+* Run the application. Your interface should look something like this:
+
+![Weather app interface](https://github.com/user-attachments/assets/f6a677da-bbaf-4da7-9e83-dca6d7aea672)
+
+* Enter a city name of your choosing, then click "Search" or press Enter. Example: 
+
+![City being entered](https://github.com/user-attachments/assets/cc383572-962d-423f-bbdd-5f5bd6c7174d)
+
+* Observe the current weather conditions being displayed for your chosen area. Example: 
+
+![Traverse City example](https://github.com/user-attachments/assets/7b68c632-ca83-40ed-803d-543e66907f42)
+
+You have successfully completed an MVC app that displays weather information from API calls. Congratulations!
 
 ***
+
+## Assessment
+
+To finish the training module, please take this assessment through Google Forms: 
+
+https://docs.google.com/forms/d/e/1FAIpQLSddeQB_eaeUfenRQKvNcvnJ3uGEQBqLgMmfFgFwfcmw9poNVw/viewform?usp=header
