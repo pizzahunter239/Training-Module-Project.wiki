@@ -53,7 +53,7 @@ In this module, students will learn the step-by-step process of making HTTP requ
 
 WeatherAPI.com allows developers to integrate weather data into their apps with calls to their API. This API provides real-time and forecast weather data, and supports searching by city name or coordinates. JSON data received from WeatherAPI.com calls include corresponding weather icons, forecasts and details on current weather data. For this module, you will be focusing on utilizing the the API's features to search by city and display current weather data for a given area in your application.
 
-An API key is required for authentication, directions for obtaining one can be found below
+An API key is required for authentication, directions for obtaining one can be found below.
 
 ***
 
@@ -69,15 +69,32 @@ An API key is required for authentication, directions for obtaining one can be f
 ***
 
 ## Creating the MVC Project
-* Open Visual Studio → Create new project → ASP.NET Core Web App (Model-View-Controller).
-* Name it WeatherMVC.
-* Review the folder structure:
+Now that you have your API key, create a new MVC project in Visual Studio 2022:
+* Open Visual Studio, and click "Create new project".
+
+![Create](https://github.com/user-attachments/assets/e32a1ce1-5daf-44fc-a4f1-4f54f3913e94)
+
+* Type "mvc" into the search bar, and set the language to C#. The first result should be for an ASP.NET Core Web App (Model-View-Controller). Click on this first option.
+
+![mvc](https://github.com/user-attachments/assets/c6967953-592a-499b-840d-06155a65e26e)
+
+* Name the application "WeatherMVC". Click "Next".
+
+![alt](https://github.com/user-attachments/assets/e3e70691-6c3b-4e7d-82f3-181b980d7de2)
+
+* Select .Net 8.0 for the framework, and click "Create".
+
+![alt](https://github.com/user-attachments/assets/7d3a831f-85c0-4acb-aaca-6f4f9f944387)
+
+* Review the folder structure in the Solution Explorer, these comprise the MVC framework:
 
   Controllers – request handling
 
   Models – C# classes for data
 
   Views – Razor pages for UI
+
+![alt](https://github.com/user-attachments/assets/3a60288a-d63a-4896-adf8-70e4da6e6939)
 
 ***
 
