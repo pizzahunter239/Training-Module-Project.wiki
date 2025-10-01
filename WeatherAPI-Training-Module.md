@@ -102,6 +102,26 @@ Now that you have your API key, create a new MVC project in Visual Studio 2022:
 ***
 
 ## Making API calls
+First, go to the appsettings.json folder, located in your WeatherMVC project, and open it.
+Add the following code to the file (**be sure to use your API key generated from WeatherAPI.com in place of "YOUR_API_KEY"**):
+
+```
+{
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+        }
+    },
+
+    "AllowedHosts": "*",
+  "WeatherApi": {
+    "ApiKey": "YOUR_API_KEY"
+  }
+}
+
+```
+
 * Use HttpClient inside your controller.
 * Example:
 
