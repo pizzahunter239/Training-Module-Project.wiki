@@ -18,13 +18,15 @@ In this module, students will learn the step-by-step process of making HTTP requ
 
 ## Module requirements
 * Access to a device with Visual Studio Community 2022 installed
-* A weatherapi.com key
-* Knowledge of MVC
+* Knowledge of MVC applications
+* An understanding of C#, JSON, and CSS
 
 ## Contents
 > **[What's a REST API?](#whats-a-rest-api)**
 
 > **[WeatherAPI overview](#weatherapi-overview)**
+
+> **[Obtaining a WeatherAPI key](#obtaining-a-weatherapi-key)**
 
 > **[Creating the MVC project](#creating-the-mvc-project)**
 
@@ -50,11 +52,21 @@ In this module, students will learn the step-by-step process of making HTTP requ
 ***
 
 ## WeatherAPI overview
-WeatherAPI.com allows developers
-* Provides real-time and forecast weather data.
-* Supports search by city name or coordinates.
-* Requires an API key for authentication.
-* Example: https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=TraverseCity
+
+WeatherAPI.com allows developers to integrate weather data into their apps with calls to their API. This API provides real-time and forecast weather data, and supports searching by city name or coordinates. 
+
+An API key is required for authentication. 
+Example: https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=TraverseCity
+
+***
+
+## Obtaining a WeatherAPI key
+
+* Start by going to the [weatherapi.com landing page](https://www.weatherapi.com/)
+* Click "Sign Up", and follow the directions to get a new account under the free plan set up. ![Sign Up Example](https://github.com/user-attachments/assets/b6fe32a5-c85f-450f-8ccc-fc36f1b73430)
+* Once you have successfully created an account, your account page should look something like this: ![Account page](https://github.com/user-attachments/assets/f8a6d67c-1e87-42d8-8ec2-0f4e203978bc)
+**(NOTE: The API key shown is for demonstration purposes only, and won't be valid for calls in this application)**
+* The API key generated for you on this page will be used going forward in this module for API calls. Save it to a document for later, or refer to your account webpage as needed.
 
 ***
 
