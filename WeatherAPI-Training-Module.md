@@ -293,6 +293,164 @@ Now you will add a Razor view with user input.
     }
 </div>
 ```
+The app should now have a fully accessible user interface when run, but there are still styling elements to add for a more personalized experience.
+
+***
+## Styling with CSS
+
+Finally, you will add some styling to the app's interface through CSS. 
+* Go to WeatherMVC -> wwwroot -> css -> site.css
+* Feel free to change some things for your own styling, using the example code below:
+
+```
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.weather-container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.search-box {
+    margin-bottom: 30px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.city-input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+    .city-input:focus {
+        border-color: #667eea;
+    }
+
+.search-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+    .search-btn:hover {
+        transform: translateY(-2px);
+    }
+
+.error-message {
+    background: #fee;
+    color: #c33;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.weather-result {
+    text-align: center;
+}
+
+    .weather-result h2 {
+        color: #333;
+        font-size: 1.8em;
+        margin-bottom: 5px;
+    }
+
+.country {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.weather-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.weather-icon {
+    width: 80px;
+    height: 80px;
+}
+
+.temperature {
+    font-size: 3em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.condition {
+    font-size: 1.2em;
+    color: #555;
+    margin: 10px 0 20px 0;
+    text-transform: capitalize;
+}
+
+.additional-info {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.info-item {
+    text-align: center;
+}
+
+.label {
+    display: block;
+    color: #888;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.value {
+    display: block;
+    color: #333;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+```
+
+With styling added, the app will take on a more accessible appearance with its UI.
 
 ***
 
