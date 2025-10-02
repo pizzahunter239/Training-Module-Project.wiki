@@ -122,28 +122,156 @@ Add the following code to the file (**be sure to use your API key generated from
 
 ```
 
-* Use HttpClient inside your controller.
-* Example:
+After adding your generated API key to appsettings.json, you will next use HttpClient by adding it inside your controller. HttpClient allows for the use of the HttpGet and HttpPost methods, which will be the main API integration method. The code that you'll be adding adds HttpClient to the controller, and allows for data to be given and received based on the city name inputted by the user. This returns deserialized JSON data to be used for the program later. Deserializing JSON data is the process of converting JSON data into a usable format -- being C# classes in this case.
+* Go to WeatherMVC -> Controllers -> HomeController.cs
+* Open the HomeController.cs file
+
+![HomeController example](https://github.com/user-attachments/assets/2b8a7442-2ec4-494b-9d77-fff2c51b0331)
+
+* Add the following code to the file to integrate HttpClient's methods to send, read, deserialize, and store JSON data:
 
 ```
-using System.Net.Http;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
+using Microsoft.AspNetCore.Mvc;
+using WeatherMVC.Models;
+using System.Text.Json;
 
-public class WeatherController : Controller
+namespace WeatherMVC.Controllers
 {
-    private readonly HttpClient _httpClient = new HttpClient();
-
-    public async Task<IActionResult> GetWeather(string city)
+    public class HomeController : Controller
     {
-        string url = $"https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q={city}";
-        var response = await _httpClient.GetStringAsync(url);
-        var data = JsonConvert.DeserializeObject<WeatherResponse>(response);
-        return View(data);
+        private readonly IConfiguration _configuration;
+        private readonly HttpClient _httpClient;
+
+        public HomeController(IConfiguration configuration, HttpClient httpClient)
+        {
+            _configuration = configuration;
+            _httpClient = httpClient;
+        }
+
+        // Initial page load - shows empty form
+        [HttpGet]
+        public IActionResult Index()
+        {
+            return View(new WeatherViewModel());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Index(string city)
+        {
+            var viewModel = new WeatherViewModel();
+
+            // Validate input
+            if (string.IsNullOrWhiteSpace(city))
+            {
+                viewModel.ErrorMessage = "Please enter a city name.";
+                return View(viewModel);
+            }
+
+            try
+            {
+                // Get API key from configuration
+                // appsettings.json is used to store configuration settings like API keys, which will be used for this app
+                var apiKey = _configuration["WeatherApi:ApiKey"];
+
+                // Build the API URL
+                var url = $"http://api.weatherapi.com/v1/current.json?key={apiKey}&q={city}&aqi=no";
+
+                // Make the HTTP request
+                // Async/await is used to avoid blocking the main thread while waiting for the API response
+                var response = await _httpClient.GetAsync(url);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    // Read the JSON response
+                    var json = await response.Content.ReadAsStringAsync();
+
+                    // Deserialize JSON to our model
+                    // This converts the JSON data received from the API into usable C# objects
+                    var weatherData = JsonSerializer.Deserialize<WeatherResponse>(json,
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                    // Map to ViewModel
+                    // ViewModels allow for clean separation of data to be used for the view. These ViewModels will be stored later in the Models folder
+                    viewModel.CityName = weatherData.Location.Name;
+                    viewModel.Region = weatherData.Location.Region;
+                    viewModel.Country = weatherData.Location.Country;
+                    viewModel.Temperature = weatherData.Current.Temp_f;
+                    viewModel.Condition = weatherData.Current.Condition.Text;
+                    viewModel.IconUrl = "https:" + weatherData.Current.Condition.Icon;
+                    viewModel.Humidity = weatherData.Current.Humidity;
+                    viewModel.FeelsLike = weatherData.Current.Feelslike_f;
+                }
+                else
+                {
+                    viewModel.ErrorMessage = "City not found. Please try again.";
+                }
+            }
+            catch (Exception ex)
+            {
+                viewModel.ErrorMessage = "An error occurred while fetching weather data.";
+                // Log the exception in a real application
+            }
+
+            return View(viewModel);
+        }
     }
 }
-
 ```
+Now that you have HttpClient integrated into the Home Controller for interacting with the API, you will next register HttpClient to the program's main file so that the controller can actually use these methods. This will allow for you to inject HttpClient into your controller to make API calls; allowing for the program to properly send and receive the deserialized JSON data from your controller.
+
+* Go to WeatherMVC -> Program.cs
+* Open the Program.cs file
+
+![Program.cs](https://github.com/user-attachments/assets/e4b444c8-c0d2-4985-af8e-a4c45102cde7)
+* Add the following code, starting at line 12 of the file:
+``` 
+            builder.Services.AddHttpClient();
+```
+* Your Program.cs file should look like this: 
+```
+namespace WeatherMVC
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // Add services to the container.
+            builder.Services.AddControllersWithViews();
+
+            // Register HttpClient for dependency injection
+            builder.Services.AddHttpClient();
+
+            var app = builder.Build();
+
+            // Configure the HTTP request pipeline.
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseExceptionHandler("/Home/Error");
+                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+
+            app.UseRouting();
+
+            app.UseAuthorization();
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            app.Run();
+        }
+    }
+}
+```
+
+You should now have HttpClient fully added to your program, and all HttpClient methods fully functional.
+
 ***
 
 ## Working with the JSON data
@@ -195,7 +323,7 @@ namespace WeatherMVC.Models
 ***
 
 ## Passing data to the view
-Next, you will create and use a ViewModel to format, or deserialize,  the JSON data into C# class data before sending them to the Razor view. Deserializing JSON data is the process of converting JSON data into a usable format -- being C# classes in this case.
+Next, you will create and use a ViewModel to store the deserialized JSON data into C# class data before sending them to the Razor view. 
 * Go to WeatherMVC -> Models
 * Once again, right click on the Models folder, hover over the "Add" option, and select "Class" toward the bottom of the menu. Refer to the image in the previous section for guidance on how to do this
 * Name the new class object "WeatherViewModel.cs", then click "Add"
@@ -224,7 +352,7 @@ With these model pages finished, the app should now be able to store deserialize
 ***
 
 ## Constructing the UI
-Now you will add a Razor view with user input. This will give the user interactive elements on the Razor page 
+Now you will add a Razor view that will use the ViewModel data and allow for user input. This will create an interactive web page with Razor syntax, and will use the deserialized JSON data from the ViewModel to retrieve and return the appropriate data; being the current weather information in a city in this app.
 * Go to WeatherMVC -> Views -> Home -> Index.cshtml
 * Open the Index.cshtml file
 
