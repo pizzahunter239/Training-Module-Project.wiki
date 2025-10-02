@@ -19,7 +19,7 @@ In this module, students will learn the step-by-step process of making HTTP requ
 ## Module requirements
 * Access to a device with Visual Studio Community 2022 installed
 * Knowledge of MVC applications
-* An understanding of C#, JSON, and CSS
+* An understanding of C#, JSON, APIs, and CSS
 
 ## Contents
 > **[What's a REST API?](#whats-a-rest-api)**
