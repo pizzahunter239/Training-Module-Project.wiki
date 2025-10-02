@@ -419,6 +419,30 @@ Now you will add a Razor view that will use the ViewModel data and allow for use
     }
 </div>
 ```
+To finish the interface's accessibility, you will remove the default navbar that's generated with the project, since it is not necessary for this app.
+* Go to WeatherMVC -> Views -> Shared -> _Layout.cshtml
+* Open the _Layout.cshtml file
+
+![image](https://github.com/user-attachments/assets/cb91e684-53f4-4896-b1c2-101e0273fcce)
+
+* Delete all the code located in this file, and replace it with the example code below:
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WeatherMVC</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>
+```
+
 The app should now have a fully accessible user interface when run, but there are still styling elements to add for a more personalized experience.
 
 ***
