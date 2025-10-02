@@ -91,11 +91,11 @@ Now that you have your API key, create a new MVC project in Visual Studio 2022:
 
 * Review the folder structure in the Solution Explorer, these comprise the MVC framework:
 
-  Controllers – request handling
+  Controllers – Stores C# classes that handle user requests and interact with the models and views
 
-  Models – C# classes for data
+  Models – Stores C# classes for data
 
-  Views – Razor pages for UI
+  Views – Razor pages for UI(user interface), what end users see and interact with
 
 ![alt](https://github.com/user-attachments/assets/3a60288a-d63a-4896-adf8-70e4da6e6939)
 
@@ -122,7 +122,12 @@ Add the following code to the file (**be sure to use your API key generated from
 
 ```
 
-After adding your generated API key to appsettings.json, you will next use HttpClient by adding it inside your controller. HttpClient allows for the use of the HttpGet and HttpPost methods, which will be the main API integration method. The code that you'll be adding adds HttpClient to the controller, and allows for data to be given and received based on the city name inputted by the user. This returns deserialized JSON data to be used for the program later. Deserializing JSON data is the process of converting JSON data into a usable format -- being C# classes in this case.
+After adding your generated API key to appsettings.json, you will next use HttpClient by adding it inside your controller. HttpClient allows the program to make asynchronous calls to external APIs. 
+
+This program will make use of the HttpGet and HttpPost methods, which will be the main API integration method. The code that you'll be adding adds HttpClient to the controller, and allows for data to be given and received based on the city name inputted by the user. 
+
+This returns deserialized JSON data to be used for the program later. Deserializing JSON data is the process of converting JSON data into a usable format -- being C# classes in this case.
+
 * Go to WeatherMVC -> Controllers -> HomeController.cs
 * Open the HomeController.cs file
 
