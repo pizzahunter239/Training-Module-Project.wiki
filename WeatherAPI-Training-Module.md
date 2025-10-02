@@ -153,7 +153,7 @@ Now, you will create a model class to match the API structure according to its d
 
 ![adding a class](https://github.com/user-attachments/assets/ee08e972-eea6-455c-a5fe-59511ae69bdf)
 
-* Name the new class object "WeatherResponse.cs", then create the file
+* Name the new class object "WeatherResponse.cs", then click "Add"
 * Add the following code to the new file:
 
 ```
@@ -195,10 +195,10 @@ namespace WeatherMVC.Models
 ***
 
 ## Passing data to the view
-Next, you will create and use a ViewModel to format the JSON data into C# class data before sending them to the Razor view.
+Next, you will create and use a ViewModel to format, or deserialize,  the JSON data into C# class data before sending them to the Razor view. Deserializing JSON data is the process of converting JSON data into a usable format -- being C# classes in this case.
 * Go to WeatherMVC -> Models
 * Once again, right click on the Models folder, hover over the "Add" option, and select "Class" toward the bottom of the menu. Refer to the image in the previous section for guidance on how to do this
-* Name the new class object "WeatherViewModel.cs"
+* Name the new class object "WeatherViewModel.cs", then click "Add"
 * Add the following code to the new file: 
 
 ```
@@ -219,7 +219,7 @@ namespace WeatherMVC.Models
     }
 }
 ```
-With these model pages finished, the app should now be able to store data from the API, and send it to the Razor view that you will be constructing in the next steps.
+With these model pages finished, the app should now be able to store deserialized JSON data in the form of C# classes from the API, and send it to the Razor view that you will be constructing in the next steps.
 
 ***
 
