@@ -148,9 +148,12 @@ public class WeatherController : Controller
 
 ## Working with the JSON data
 Now, you will create a model class to match the API structure according to its documentation found [here](https://www.weatherapi.com/docs/). Adding this class will allow for JSON data from the API to be stored in appropriate variables that can then be used for the final app interface.
-* Go to WeatherMVC -> Models
+* Go to WeatherMVC -> Models in the Solution Explorer
 * Right click on the Models folder, hover over the "Add" option, and select "Class"
-* Name the new class object "WeatherResponse.cs"
+
+![adding a class](https://github.com/user-attachments/assets/ee08e972-eea6-455c-a5fe-59511ae69bdf)
+
+* Name the new class object "WeatherResponse.cs", then create the file
 * Add the following code to the new file:
 
 ```
@@ -192,9 +195,9 @@ namespace WeatherMVC.Models
 ***
 
 ## Passing data to the view
-Next, you will create and use a ViewModel to format the data from the  data before sending to the Razor view.
+Next, you will create and use a ViewModel to format the JSON data into C# class data before sending them to the Razor view.
 * Go to WeatherMVC -> Models
-* Right click on the Models folder, hover over the "Add" option, and select "Class"
+* Once again, right click on the Models folder, hover over the "Add" option, and select "Class" toward the bottom of the menu. Refer to the image in the previous section for guidance on how to do this
 * Name the new class object "WeatherViewModel.cs"
 * Add the following code to the new file: 
 
@@ -223,7 +226,10 @@ With these model pages finished, the app should now be able to store data from t
 ## Constructing the UI
 Now you will add a Razor view with user input. This will give the user interactive elements on the Razor page 
 * Go to WeatherMVC -> Views -> Home -> Index.cshtml
-* Add the following code to the page.
+* Open the Index.cshtml file
+
+![Index location](https://github.com/user-attachments/assets/0229d9df-1b8a-484e-8fea-f39838f2a97d)
+* Add the following code to the page
 
 ```
 @model WeatherMVC.Models.WeatherViewModel
@@ -292,6 +298,9 @@ The app should now have a fully accessible user interface when run, but there ar
 
 Finally, you will add some styling to the app's interface through CSS. CSS (Cascading Style Sheets) is a style sheet language that is crucial for giving a "user friendly" look in many MVC and web applications. This is the last step in completing your weather app.
 * Go to WeatherMVC -> wwwroot -> css -> site.css
+* Open the site.css file
+
+![css location](https://github.com/user-attachments/assets/2b584fd6-288a-4ff1-8bde-835d765372cbhttps://github.com/user-attachments/assets/2b584fd6-288a-4ff1-8bde-835d765372cb)
 * Feel free to change some things for your own styling, using the example code below:
 
 ```
