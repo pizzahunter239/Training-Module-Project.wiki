@@ -147,9 +147,14 @@ public class WeatherController : Controller
 ***
 
 ## Working with the JSON data
-* Create model classes to match the API structure:
+Now, you will create a model class to match the API structure according to its documentation found [here](https://www.weatherapi.com/docs/). Adding this class will allow for JSON data from the API to be stored in appropriate variables that can then be used for the final app interface.
+* Go to WeatherMVC -> Models
+* Right click on the Models folder, hover over the "Add" option, and select "Class"
+* Name the new class object "WeatherResponse.cs"
+* Add the following code to the new file:
 
 ```
+
 namespace WeatherMVC.Models
 {
     // Root response object
@@ -181,55 +186,42 @@ namespace WeatherMVC.Models
         public string Icon { get; set; }
     }
 }
+
 ```
 
 ***
 
 ## Passing data to the view
-Next, you will create and use a ViewModel to format data before sending to the Razor view.
+Next, you will create and use a ViewModel to format the data from the  data before sending to the Razor view.
 * Go to WeatherMVC -> Models
 * Right click on the Models folder, hover over the "Add" option, and select "Class"
-* Name the new class object "WeatherResponse.cs"
+* Name the new class object "WeatherViewModel.cs"
 * Add the following code to the new file: 
 
 ```
+
 namespace WeatherMVC.Models
 {
-    // Root response object
-    public class WeatherResponse
+    public class WeatherViewModel
     {
-        public Location Location { get; set; }
-        public Current Current { get; set; }
-    }
-
-    public class Location
-    {
-        public string Name { get; set; }
+        public string CityName { get; set; }
         public string Region { get; set; }
         public string Country { get; set; }
-    }
-
-    public class Current
-    {
-        public double Temp_c { get; set; }
-        public double Temp_f { get; set; }
-        public Condition Condition { get; set; }
+        public double Temperature { get; set; }
+        public string Condition { get; set; }
+        public string IconUrl { get; set; }
         public double Humidity { get; set; }
-        public double Feelslike_f { get; set; }
-    }
-
-    public class Condition
-    {
-        public string Text { get; set; }
-        public string Icon { get; set; }
+        public double FeelsLike { get; set; }
+        public string ErrorMessage { get; set; }
     }
 }
 ```
+With these model pages finished, the app should now be able to store data from the API, and send it to the Razor view that you will be constructing in the next steps.
 
 ***
 
 ## Constructing the UI
-Now you will add a Razor view with user input.
+Now you will add a Razor view with user input. This will give the user interactive elements on the Razor page 
 * Go to WeatherMVC -> Views -> Home -> Index.cshtml
 * Add the following code to the page.
 
@@ -298,7 +290,7 @@ The app should now have a fully accessible user interface when run, but there ar
 ***
 ## Styling with CSS
 
-Finally, you will add some styling to the app's interface through CSS. 
+Finally, you will add some styling to the app's interface through CSS. CSS (Cascading Style Sheets) is a style sheet language that is crucial for giving a "user friendly" look in many MVC and web applications. This is the last step in completing your weather app.
 * Go to WeatherMVC -> wwwroot -> css -> site.css
 * Feel free to change some things for your own styling, using the example code below:
 
